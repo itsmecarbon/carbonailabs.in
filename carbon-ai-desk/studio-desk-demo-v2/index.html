@@ -723,7 +723,6 @@ form.add #crewPick > span{display:block;padding:14px 12px}
 #cd-gate .ask{margin-top:18px;padding-top:16px;border-top:1px solid #26262C;font-size:13px;color:#A19E96;line-height:1.6}
 #cd-gate .ask a{color:#34D399;text-decoration:none;font-weight:600}
 #cd-gate .fine{margin-top:14px;font-size:11.5px;color:#6E6B64;line-height:1.5}
-#cd-wm{position:fixed;inset:0;z-index:2147482000;pointer-events:none;opacity:.075;background-repeat:repeat}
 #cd-pill{position:fixed;left:12px;bottom:12px;z-index:2147482001;display:flex;gap:8px;align-items:center;max-width:calc(100% - 24px);background:rgba(8,8,10,.86);backdrop-filter:blur(8px);border:1px solid #34D399;color:#F2F0EA;border-radius:999px;padding:7px 8px 7px 12px;font:600 12px/1.2 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
 #cd-pill i{font-style:normal;color:#08080A;background:#34D399;border-radius:999px;padding:3px 8px;font-weight:800;letter-spacing:.04em}
 #cd-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -780,20 +779,14 @@ function guard(who,exp){
   try{SAVE_KEYS.forEach(k=>localStorage.removeItem(k))}catch(e){}
   const set=Storage.prototype.setItem;
   Storage.prototype.setItem=function(k,v){if(SAVE_KEYS.includes(k))return;return set.call(this,k,v)};
-  /* watermark naming who the code belongs to */
-  const txt=('DEMO · CARBON AI LABS · '+who).toUpperCase().replace(/[<&>"]/g,'');
-  const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='620' height='260'><text x='30' y='170' transform='rotate(-24 310 130)' fill='%2334D399' font-family='Arial,sans-serif' font-size='17' font-weight='700' letter-spacing='2'>${encodeURIComponent(txt)}</text></svg>`;
-  const wmCss=`url("data:image/svg+xml,${svg}")`;
   const pillHtml=`<i>DEMO</i><span>Shared with ${who.replace(/[<&>"]/g,'')} · access until ${nice(exp<P.end?exp:P.end)}</span><a href="https://wa.me/919790749165?text=Hi%2C%20I%27d%20like%20to%20buy%20Studio%20Desk" target="_blank" rel="noopener">Get Studio Desk →</a>`;
   const mk=()=>{
-    let wm=$('cd-wm');if(!wm){wm=document.createElement('div');wm.id='cd-wm';document.body.appendChild(wm)}
-    wm.setAttribute('style','background-image:'+wmCss);
     let p=$('cd-pill');if(!p){p=document.createElement('div');p.id='cd-pill';document.body.appendChild(p)}
     if(p.innerHTML!==pillHtml)p.innerHTML=pillHtml;
     const css=$('cd-guard-css');if(!css)location.reload();
   };
   mk();
-  new MutationObserver(()=>{const w=$('cd-wm'),p=$('cd-pill');if(!w||!p||!w.getAttribute('style')||p.innerHTML!==pillHtml)mk()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']});
+  new MutationObserver(()=>{const p=$('cd-pill');if(!p||p.innerHTML!==pillHtml)mk()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']});
   /* deterrents: right-click, save/print/view-source/devtools shortcuts, copy */
   addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
   addEventListener('keydown',e=>{
