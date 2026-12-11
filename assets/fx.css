@@ -5,7 +5,7 @@
    (Labs crimson, Studio gold, Desk blue; the Labs bands keep their own gold and blue).
    Works on top of motion.css. Reduced motion: still glow, nothing moves. */
 
-html[data-fx="labs"]  {--fx:179,38,30;  --fx-2:224,69,58; --fx-ground:251,249,249; --fx-rim:255,255,255; --fx-beam:179,38,30;  --fx-beam-a:.06; --fx-glow:.20; --fx-card:.06}
+html[data-fx="labs"]  {--fx:224,69,58;  --fx-2:179,38,30; --fx-ground:8,8,10;      --fx-rim:255,214,210; --fx-beam:255,255,255; --fx-beam-a:.07; --fx-glow:.42; --fx-card:.10}
 html[data-fx="studio"]{--fx:245,197,24; --fx-2:224,69,58; --fx-ground:8,8,10;      --fx-rim:255,246,214; --fx-beam:255,255,255; --fx-beam-a:.07; --fx-glow:.42; --fx-card:.10}
 html[data-fx="desk"]  {--fx:56,189,248; --fx-2:2,132,199; --fx-ground:8,8,10;      --fx-rim:224,244,255; --fx-beam:255,255,255; --fx-beam-a:.07; --fx-glow:.42; --fx-card:.10}
 /* sub themes inside the Labs page keep their own colour */
@@ -47,7 +47,6 @@ html[data-fx="labs"] .fx-beams span:nth-child(1){display:none}
 .fx-sun .flare{left:50%;top:-2px;width:46%;height:4px;border-radius:4px;transform:translateX(-50%);
   background:linear-gradient(90deg,transparent,rgba(var(--fx-rim),.95),transparent);filter:blur(1.5px);opacity:calc(.55 + var(--p,0) * .45)}
 html[data-fx="labs"] .fx-sun .flare{background:linear-gradient(90deg,transparent,rgba(var(--fx),.75),transparent)}
-html[data-fx="labs"] .fx-sun .disc{box-shadow:0 0 0 1px rgba(var(--fx),.38),0 -4px 26px rgba(var(--fx),.22),inset 0 14px 34px -12px rgba(var(--fx),.28),inset 0 2px 2px #fff}
 /* entrance (RedSun, measured): fades in out of a blur while it grows from .7 and turns ~50deg into place,
    so the lit rim swings up to the top. Uses scale/rotate on the parts, so the scroll rise (--p) is untouched. */
 html.motion .fx-sun{animation:fx-sun-fade 1.4s cubic-bezier(.19,1,.22,1) 1.25s backwards}
