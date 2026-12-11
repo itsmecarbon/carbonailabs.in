@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Carbon AI Labs is a Chennai research lab: open research in theoretical physics and complex and computational mathematics with AI, and safe AI products and services for businesses. Makers of Coach AI and CarbonFit AI.">
+<meta name="description" content="Carbon AI Labs is a research lab: open research in theoretical physics and complex and computational mathematics with AI, and safe AI products and services for businesses. Makers of Coach AI and CarbonFit AI.">
 <meta name="theme-color" content="#08080A">
 <meta property="og:title" content="Carbon AI Labs">
 <meta property="og:description" content="Research for science, safe AI for business. Open papers in physics and computational maths, plus Coach AI and CarbonFit AI.">
@@ -64,7 +64,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top nav{display:flex;gap:1.5rem;font-weight:500;font-size:.95rem}
 .top nav a{text-decoration:none}
 .top nav a:hover{color:var(--crimson)}
-@media (max-width:560px){.top nav{gap:.9rem}.top nav a:not(.cta-link):not(.studio-link):not(.desk-link){display:none}.top img{height:38px}}
+@media (max-width:560px){.top nav{gap:.9rem}.top nav a:not(.cta-link):not([href="#research"]){display:none}.top img{height:38px}}
 
 /* Carbon AI Studio entry: its own black + yellow theme */
 .top nav .studio-link{display:inline-flex;align-items:center;gap:.45rem;background:#08080A;color:#F5C518;padding:.45rem .85rem;border-radius:999px;font-weight:600;white-space:nowrap}
@@ -270,14 +270,26 @@ footer{background:#050506;border-top:1px solid var(--line)}
 .tracklist .tag{font:500 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.42rem .6rem;border-radius:99px;border:1px solid currentColor;white-space:nowrap;display:inline-block}
 .tag.done{color:#4ADE80}.tag.wait{color:#F5C518}.tag.next{color:#38BDF8}
 @media (max-width:760px){.tracklist li{grid-template-columns:minmax(0,1fr);row-gap:.4rem}.tracklist .t-head{display:none}.tracklist .tag{white-space:normal;line-height:1.3}.t-out:empty,.t-out:has(> :only-child:not(a)){display:none}}
+
+/* product switcher: two equal links under the header, aligned to the page grid */
+.switch{background:var(--ink-bg);border-bottom:1px solid var(--line)}
+.switch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;padding-block:.75rem}
+.sw{--c:245,197,24;min-width:0;display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--raised);text-decoration:none;transition:border-color .2s,background-color .2s}
+.sw-desk{--c:56,189,248}
+.sw-dot{width:9px;height:9px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 10px rgba(var(--c),.7);flex:none}
+.sw-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.sw-text b{font:700 .98rem/1.25 var(--display);color:var(--carbon)}
+.sw-text small{font-size:.82rem;color:var(--graphite)}
+.sw-go{margin-left:auto;flex:none;font-weight:600;font-size:.88rem;color:#08080A;background:rgb(var(--c));padding:.5rem .9rem;border-radius:999px;white-space:nowrap}
+.sw:hover{border-color:rgb(var(--c));background:color-mix(in srgb,rgb(var(--c)) 7%,var(--raised))}
+.sw:focus-visible{outline-color:rgb(var(--c))}
+@media (max-width:760px){.switch .wrap{gap:.6rem;padding-block:.6rem}.sw{flex-direction:column;align-items:flex-start;gap:.45rem;padding:.7rem .8rem}.sw-dot{display:none}.sw-text small{display:none}.sw-go{margin-left:0;font-size:.78rem;padding:.42rem .7rem;white-space:normal}.sw-text b{font-size:.9rem}}
 </style>
 
 <header class="top">
   <div class="wrap">
     <a href="#top" aria-label="Carbon AI Labs home"><img src="assets/logo-dark.svg" alt="Carbon AI Labs" width="173" height="44"></a>
     <nav aria-label="Main">
-      <a href="/carbon-ai-studio/" class="studio-link">Carbon AI Studio</a>
-      <a href="/carbon-ai-desk/" class="desk-link">Carbon AI Desk</a>
       <a href="#research">Research</a>
       <a href="#tracker">Tracker</a>
       <a href="#products">Products</a>
@@ -288,6 +300,21 @@ footer{background:#050506;border-top:1px solid var(--line)}
   </div>
 </header>
 
+<nav class="switch" aria-label="Our product sites">
+  <div class="wrap">
+    <a class="sw sw-studio" href="/carbon-ai-studio/">
+      <span class="sw-dot" aria-hidden="true"></span>
+      <span class="sw-text"><b>Carbon AI Studio</b><small>AI avatar videos for brands</small></span>
+      <span class="sw-go">Go to AI Studio <span aria-hidden="true">&rarr;</span></span>
+    </a>
+    <a class="sw sw-desk" href="/carbon-ai-desk/">
+      <span class="sw-dot" aria-hidden="true"></span>
+      <span class="sw-text"><b>Carbon AI Desk</b><small>Dashboards, BI and AI automation</small></span>
+      <span class="sw-go">Go to AI Desk <span aria-hidden="true">&rarr;</span></span>
+    </a>
+  </div>
+</nav>
+
 <main id="top">
   <section class="hero has-wave">
     <canvas class="wave" data-wave data-ink="243,238,238" data-acc="224,69,58" data-alpha="0.16" aria-hidden="true"></canvas>
@@ -295,7 +322,7 @@ footer{background:#050506;border-top:1px solid var(--line)}
       <div>
         <span class="element rv" style="--i:0" aria-label="Carbon, element 6"><b>C</b>6<span>12.011</span></span>
         <h1 class="rv" style="--i:1">Research for science. <em>Safe AI for business.</em></h1>
-        <p class="lede rv" style="--i:2">Carbon AI Labs is a research lab in Chennai. With AI as our lab partner, we work on open questions in theoretical physics and in complex and computational mathematics, and publish what we find, including the tests that failed. The same discipline goes into the AI products and services we build, so businesses can bring AI in safely, with a person in charge of every decision that matters.</p>
+        <p class="lede rv" style="--i:2">Carbon AI Labs is a research lab. With AI as our lab partner, we work on open questions in theoretical physics and in complex and computational mathematics, and publish what we find, including the tests that failed. The same discipline goes into the AI products and services we build, so businesses can bring AI in safely, with a person in charge of every decision that matters.</p>
         <div class="actions rv" style="--i:3">
           <a class="btn primary" href="#research">See our research</a>
           <a class="btn ghost" href="#products">Products and services</a>
