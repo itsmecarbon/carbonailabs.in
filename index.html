@@ -168,6 +168,31 @@ section.block .wrap{padding-block:5rem}
 .principles dd{margin:0;color:var(--graphite)}
 @media (max-width:480px){.principles div{grid-template-columns:1fr;gap:.25rem}}
 
+
+/* research */
+.research{background:var(--carbon);color:var(--on-dark)}
+.research .eyebrow{color:var(--crimson-lit)}
+.research .head p{color:var(--on-dark-2)}
+.research .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+@media (max-width:1000px){.research .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.research .grid4{grid-template-columns:1fr}}
+.rcard{border:1px solid #3A363B;border-radius:10px;padding:1.5rem;display:grid;gap:.7rem;align-content:start;min-width:0}
+.rcard h3{font-size:1.15rem;font-weight:800}
+.rcard p{color:var(--on-dark-2);font-size:.97rem}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:2.5rem;margin-top:3rem}
+@media (max-width:900px){.rgrid{grid-template-columns:1fr}}
+.rgrid h3{font:500 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--crimson-lit);margin-bottom:1rem}
+.papers{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.papers li{border-left:3px solid var(--crimson-lit);padding-left:1rem}
+.papers b{display:block;color:var(--on-dark)}
+.papers span{font:500 .8rem/1.6 var(--mono);color:var(--on-dark-2)}
+.papers a{color:var(--on-dark);text-underline-offset:3px}
+.rstatus{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.rstatus li{display:grid;grid-template-columns:10.5rem 1fr;gap:.8rem;align-items:baseline;color:var(--on-dark-2)}
+.rstatus .tag{justify-self:start;font:500 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.4rem .55rem;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.tag.done{color:#4ADE80}.tag.wait{color:#F5C518}.tag.next{color:#38BDF8}
+.rnote{margin-top:2rem;font-size:.85rem;color:var(--on-dark-2)}
+
 /* contact */
 .contact{border-top:1px solid var(--line)}
 .card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem;align-items:start}
@@ -217,6 +242,7 @@ footer img{height:40px;width:auto;display:block;margin-left:-8px}
       <a href="/carbon-ai-desk/" class="desk-link">Carbon AI Desk</a>
       <a href="#products">Products</a>
       <a href="#services">Services</a>
+      <a href="#research">Research</a>
       <a href="#about">About</a>
       <a href="#contact" class="cta-link">Contact</a>
     </nav>
@@ -375,6 +401,42 @@ footer img{height:40px;width:auto;display:block;margin-left:-8px}
     </div>
   </section>
 
+  <section class="block research" id="research" aria-labelledby="research-title">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Research</span>
+        <h2 id="research-title">Reading what's hidden, from inside</h2>
+        <p>Alongside our products, we run an open research program. The question: can a system's hidden structure, such as an extra dimension of space or the hardness of a problem, be read from measurements taken inside it? One principle connects the work: the dimension of a space shows up in how things spread through it. We publish everything, including the tests that failed.</p>
+      </div>
+      <div class="grid4" data-stagger>
+        <article class="rcard rv"><h3>Theoretical physics</h3><p>Hidden dimensions change how heat, sound and waves spread. We read size and shape from inside and check against real data: black-hole ringdowns, graphite, nanotubes and networks.</p></article>
+        <article class="rcard rv"><h3>Spectral mathematics</h3><p>Heat, wave and static senses are three views of one Laplacian spectrum. That links what each sense can see and names exactly what all of them miss.</p></article>
+        <article class="rcard rv"><h3>Computational mathematics</h3><p>The same growth law sets how hard a search problem is. For SAT with d-dimensional structure, the exponent n<sup>1&minus;1/d</sup> is tight under the Exponential Time Hypothesis.</p></article>
+        <article class="rcard rv"><h3>AI as lab partner</h3><p>We design, run and check the work with Claude. Key tests are sealed before they run, pass/fail rules are fixed in advance, and failures are published with the passes.</p></article>
+      </div>
+      <div class="rgrid">
+        <div class="rv">
+          <h3>Papers</h3>
+          <ul class="papers">
+            <li><b>Reading a Hidden Dimension from Inside (DPIT), v3</b><span><a href="https://doi.org/10.5281/zenodo.25091388">doi:10.5281/zenodo.25091388</a> · <a href="https://www.alphaxiv.org/abs/2612.reading-a-hidden-dimension-from-inside">alphaXiv</a></span></li>
+            <li><b>SAT on CNF formulas of polynomial growth: the exponent is tight under ETH, v2</b><span><a href="https://doi.org/10.5281/zenodo.25033022">doi:10.5281/zenodo.25033022</a> · <a href="https://www.alphaxiv.org/abs/2612.sat-polynomial-growth-exponent-tight-under-eth">alphaXiv</a></span></li>
+            <li><b>P vs NP through DPIT: both sides, connected, v4</b><span><a href="https://doi.org/10.5281/zenodo.25032579">doi:10.5281/zenodo.25032579</a></span></li>
+            <li><b>DPIT: statement of work and priority</b><span><a href="https://doi.org/10.5281/zenodo.25013109">doi:10.5281/zenodo.25013109</a></span></li>
+          </ul>
+          <p class="rnote">All papers: <a href="https://scholar.google.com/citations?user=B-uxtfIAAAAJ" style="color:var(--on-dark)">Google Scholar</a>. Open preprints (CC BY 4.0), not yet peer-reviewed.</p>
+        </div>
+        <div class="rv">
+          <h3>Status</h3>
+          <ul class="rstatus">
+            <li><span class="tag done">Done</span><span>DPIT paper v3, the SAT theorem note and the P vs NP summary are public on Zenodo, and two of them are on alphaXiv. Sealed validation tests have run, and the failures are reported.</span></li>
+            <li><span class="tag wait">Sent for approval</span><span>arXiv listing is in the endorsement step. The theorem note is with independent experts for review.</span></li>
+            <li><span class="tag next">Next</span><span>A hands-on plant-tissue dye-and-heat experiment, and more blind tests on real materials.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block about" id="about">
     <div class="wrap">
       <div class="copy rv">
@@ -382,6 +444,7 @@ footer img{height:40px;width:auto;display:block;margin-left:-8px}
         <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;line-height:1.1;color:var(--carbon)">A lab for real business problems</h2>
         <p>Carbon AI Labs was founded in Chennai in October 2026 by Ajay Andrews to research and develop solutions to business problems with artificial intelligence.</p>
         <p>Most businesses lose hours to work that is slow, repetitive and easy to get wrong. We study how that work is done today, then build AI systems that do it with more speed and accuracy, so owners can make better decisions and earn more from the time they have.</p>
+        <p>Alongside client work, the lab runs an open <a href="#research">research program</a> in physics and computational mathematics.</p>
         <p>Our first products serve gyms and independent coaches across India. If your business has a problem that eats your team's time, we would like to hear about it.</p>
       </div>
       <dl class="principles" data-stagger>
