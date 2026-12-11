@@ -284,6 +284,18 @@ footer{background:#050506;border-top:1px solid var(--line)}
 .sw:hover{border-color:rgb(var(--c));background:color-mix(in srgb,rgb(var(--c)) 7%,var(--raised))}
 .sw:focus-visible{outline-color:rgb(var(--c))}
 @media (max-width:760px){.switch .wrap{gap:.6rem;padding-block:.6rem}.sw{flex-direction:column;align-items:flex-start;gap:.45rem;padding:.7rem .8rem}.sw-dot{display:none}.sw-text small{display:none}.sw-go{margin-left:0;font-size:.78rem;padding:.42rem .7rem;white-space:normal}.sw-text b{font-size:.9rem}}
+
+/* products: page black, small label only */
+.products{background:var(--ink-bg);border-top:1px solid var(--line)}
+.products .head{margin-bottom:1.5rem}
+/* contact: compact, professional */
+.contact .mail{margin-top:1rem;gap:.6rem}
+.contact .mail + .mail{margin-top:.5rem}
+.contact .mail a{font:600 1.05rem/1.4 var(--body);color:var(--carbon);text-decoration-color:var(--crimson);text-underline-offset:4px}
+.contact .mail a:hover{color:var(--crimson)}
+.contact .copy-btn{padding:.35rem .6rem;font-size:.72rem}
+.contact .facts div{padding-block:.6rem}
+.contact .facts dd{font-size:.95rem}
 </style>
 
 <header class="top">
@@ -431,8 +443,6 @@ footer{background:#050506;border-top:1px solid var(--line)}
     <div class="wrap">
       <div class="head rv">
         <span class="eyebrow">Products</span>
-        <h2>Our first products, in fitness</h2>
-        <p>We started where the cost of manual work is clear: coaches and gyms writing every plan by hand. Both apps run on the same rules engine, and each rule is linked to the sports-science or nutrition source it comes from.</p>
       </div>
       <div class="grid2" data-stagger data-fx-tilt>
         <article class="product lead rv">
@@ -553,9 +563,6 @@ footer{background:#050506;border-top:1px solid var(--line)}
       </div>
       <dl class="facts rv" style="--i:1">
         <div><dt>Company</dt><dd>Carbon AI Labs</dd></div>
-        <div><dt>Founder</dt><dd>Ajay Andrews</dd></div>
-        <div><dt>Email</dt><dd>customersupport@carbonailabs.in</dd></div>
-        <div><dt>Phone</dt><dd>+91 97907 49165</dd></div>
         <div><dt>Based in</dt><dd>Chennai, India</dd></div>
       </dl>
     </div>
