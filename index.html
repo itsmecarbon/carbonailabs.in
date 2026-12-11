@@ -296,6 +296,31 @@ footer{background:#050506;border-top:1px solid var(--line)}
 .contact .copy-btn{padding:.35rem .6rem;font-size:.72rem}
 .contact .facts div{padding-block:.6rem}
 .contact .facts dd{font-size:.95rem}
+
+/* two doors under the hero: research and business */
+.paths{border-top:1px solid var(--line)}
+.paths .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;padding-block:3rem}
+.path{--c:224,69,58;position:relative;display:flex;flex-direction:column;gap:.9rem;padding:2rem;border:1px solid var(--line);border-top:3px solid rgb(var(--c));border-radius:16px;background:linear-gradient(180deg,rgba(var(--c),.09),rgba(var(--c),0) 55%),var(--raised)}
+.path-business{--c:243,238,238}
+.path-kicker{font-weight:600;font-size:.85rem;color:rgb(var(--c))}
+.path h2{font:800 clamp(1.9rem,3.6vw,2.6rem)/1.05 var(--display);letter-spacing:-.02em}
+.path p{color:var(--graphite);max-width:32rem}
+.path-links{list-style:none;margin:.2rem 0 .4rem;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem}
+.path-links a{display:block;padding:.45rem 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500;font-size:.95rem}
+.path-links a:hover{color:var(--crimson);border-color:var(--crimson)}
+.path-go{margin-top:auto;align-self:flex-start;display:inline-flex;gap:.5rem;align-items:center;padding:.85rem 1.3rem;border-radius:999px;font-weight:700;text-decoration:none;background:var(--crimson-deep);color:#fff}
+.path-go:hover{background:var(--crimson)}
+.path-business .path-go{background:var(--carbon);color:var(--ink-bg)}
+.path-business .path-go:hover{background:#fff}
+@media (max-width:760px){.paths .wrap{grid-template-columns:1fr;padding-block:2rem}.path{padding:1.4rem}.path-links{grid-template-columns:1fr}}
+/* half markers: which part of the page you are in */
+.half-mark{background:var(--ink-bg);border-top:1px solid var(--line)}
+.half-mark .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:.9rem}
+.half-mark span{font:700 1rem/1 var(--display);display:flex;align-items:center;gap:.6rem}
+.half-mark span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--carbon)}
+.half-research span::before{background:var(--crimson)}
+.half-mark a{font-size:.85rem;color:var(--graphite);text-underline-offset:3px}
+.half-mark a:hover{color:var(--carbon)}
 </style>
 
 <header class="top">
@@ -352,6 +377,37 @@ footer{background:#050506;border-top:1px solid var(--line)}
     </div>
   </section>
 
+  <section class="paths" aria-label="Choose where to go">
+    <div class="wrap">
+      <article class="path path-research rv">
+        <span class="path-kicker">For researchers</span>
+        <h2>Research</h2>
+        <p>Open papers in theoretical physics and complex and computational mathematics, with every test result published.</p>
+        <ul class="path-links">
+          <li><a href="#research">How the fields connect</a></li>
+          <li><a href="#papers">Papers and DOIs</a></li>
+          <li><a href="#tracker">Research tracker</a></li>
+          <li><a href="https://scholar.google.com/citations?user=B-uxtfIAAAAJ">Google Scholar</a></li>
+        </ul>
+        <a class="path-go" href="#research">Explore the research <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="path path-business rv" style="--i:1">
+        <span class="path-kicker">For businesses</span>
+        <h2>AI for business</h2>
+        <p>AI products and services that take slow, repetitive work off your team, with a person in charge of every decision that matters.</p>
+        <ul class="path-links">
+          <li><a href="#products">Coach AI and CarbonFit AI</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="/carbon-ai-studio/">Carbon AI Studio</a></li>
+          <li><a href="/carbon-ai-desk/">Carbon AI Desk</a></li>
+        </ul>
+        <a class="path-go" href="#business">See what we build <span aria-hidden="true">&rarr;</span></a>
+      </article>
+    </div>
+  </section>
+
+  <div class="half-mark half-research"><div class="wrap"><span>For researchers</span><a href="#business">Skip to business</a></div></div>
+
   <section class="block research" id="research" aria-labelledby="research-title">
     <div class="wrap">
       <div class="head rv">
@@ -367,7 +423,7 @@ footer{background:#050506;border-top:1px solid var(--line)}
       </div>
       <div class="rgrid">
         <div class="rv">
-          <h3>Papers</h3>
+          <h3 id="papers">Papers</h3>
           <ul class="papers">
             <li><b>Reading a Hidden Dimension from Inside (DPIT), v3</b><span><a href="https://doi.org/10.5281/zenodo.25091388">doi:10.5281/zenodo.25091388</a> · <a href="https://www.alphaxiv.org/abs/2612.reading-a-hidden-dimension-from-inside">alphaXiv</a></span></li>
             <li><b>SAT on CNF formulas of polynomial growth: the exponent is tight under ETH, v2</b><span><a href="https://doi.org/10.5281/zenodo.25033022">doi:10.5281/zenodo.25033022</a> · <a href="https://www.alphaxiv.org/abs/2612.sat-polynomial-growth-exponent-tight-under-eth">alphaXiv</a></span></li>
@@ -400,6 +456,8 @@ footer{background:#050506;border-top:1px solid var(--line)}
       </ol>
     </div>
   </section>
+
+  <div class="half-mark" id="business"><div class="wrap"><span>For businesses</span><a href="#top">Back to top</a></div></div>
 
   <section class="studio-band" id="studio" aria-labelledby="studio-title">
     <svg class="lat" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><pattern id="studiohex" width="51.96" height="90" patternUnits="userSpaceOnUse"><path d="M25.98 0 L51.96 15 L51.96 45 L25.98 60 L0 45 L0 15 Z M25.98 60 L25.98 90" fill="none" stroke="#F5C518" stroke-width="0.8"/></pattern><radialGradient id="studiofade" cx="85%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="studiomask"><rect width="100%" height="100%" fill="url(#studiofade)"/></mask></defs><rect width="100%" height="100%" fill="url(#studiohex)" opacity=".1" mask="url(#studiomask)"/></svg>
