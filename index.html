@@ -321,6 +321,27 @@ footer{background:#050506;border-top:1px solid var(--line)}
 .half-research span::before{background:var(--crimson)}
 .half-mark a{font-size:.85rem;color:var(--graphite);text-underline-offset:3px}
 .half-mark a:hover{color:var(--carbon)}
+
+/* Products: stacked, compact cards (copy left, points right) */
+.products .grid2{grid-template-columns:1fr;gap:1rem}
+.products .product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:2.5rem;row-gap:.7rem;padding:1.5rem 1.75rem;align-items:start}
+.products .product > *{grid-column:1}
+.products .product > ul{grid-column:2;grid-row:1 / span 6;align-self:center;gap:.45rem;font-size:.95rem}
+.products .product:not(.lead) > ul{grid-row:1 / span 3}
+.products .product .tiers{margin-top:0;padding-top:0}
+.products .product .packs-for,.products .product .offer{margin:0}
+.products .product .more{margin-top:.2rem}
+.product .more .url{display:block;font:500 .78rem/1.4 var(--mono);color:var(--on-dark-2);text-decoration:none;margin-top:.2rem}
+@media (max-width:820px){.products .product{grid-template-columns:1fr}.products .product > ul{grid-column:1;grid-row:auto}}
+/* Studio and Desk side by side */
+.biz-pair{background:var(--ink-bg);border-top:1px solid var(--line)}
+.biz-pair .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;padding-block:3rem}
+.biz-pair .studio-band{border:1px solid var(--line);border-radius:14px;display:flex}
+.biz-pair .desk-band{border-top:1px solid var(--line)}
+.biz-pair .studio-band .wrap{max-width:none;margin:0;width:100%;padding:2rem;display:flex;flex-direction:column;gap:1.2rem;align-items:stretch}
+.biz-pair .studio-band h2{font-size:clamp(2.1rem,4.2vw,3rem);margin:.8rem 0 .8rem}
+.biz-pair .studio-band .side{margin-top:auto}
+@media (max-width:760px){.biz-pair .pair{grid-template-columns:1fr;padding-block:2rem}.biz-pair .studio-band .wrap{padding:1.5rem}}
 </style>
 
 <header class="top">
@@ -459,44 +480,6 @@ footer{background:#050506;border-top:1px solid var(--line)}
 
   <div class="half-mark" id="business"><div class="wrap"><span>For businesses</span><a href="#top">Back to top</a></div></div>
 
-  <section class="studio-band" id="studio" aria-labelledby="studio-title">
-    <svg class="lat" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><pattern id="studiohex" width="51.96" height="90" patternUnits="userSpaceOnUse"><path d="M25.98 0 L51.96 15 L51.96 45 L25.98 60 L0 45 L0 15 Z M25.98 60 L25.98 90" fill="none" stroke="#F5C518" stroke-width="0.8"/></pattern><radialGradient id="studiofade" cx="85%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="studiomask"><rect width="100%" height="100%" fill="url(#studiofade)"/></mask></defs><rect width="100%" height="100%" fill="url(#studiohex)" opacity=".1" mask="url(#studiomask)"/></svg>
-    <div class="wrap">
-      <div class="rv">
-        <span class="tagline">New from Carbon AI Labs</span>
-        <h2 id="studio-title">Carbon <span>AI Studio</span></h2>
-        <p><b>AI avatar videos for modern brands.</b> No models, no cameras, no studio. Lifelike AI presenters who speak for your business, made as one-off projects with no subscriptions.</p>
-      </div>
-      <div class="side rv" style="--i:1">
-        <ul>
-          <li>Avatar videos with an AI presenter</li>
-          <li>Brand avatars of you or a brand character</li>
-          <li>Script consulting for your business</li>
-        </ul>
-        <a class="go" href="/carbon-ai-studio/">Visit Carbon AI Studio <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="studio-band desk-band" id="desk" aria-labelledby="desk-title">
-    <svg class="lat" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><pattern id="deskhex" width="51.96" height="90" patternUnits="userSpaceOnUse"><path d="M25.98 0 L51.96 15 L51.96 45 L25.98 60 L0 45 L0 15 Z M25.98 60 L25.98 90" fill="none" stroke="#38BDF8" stroke-width="0.8"/></pattern><radialGradient id="deskfade" cx="85%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="deskmask"><rect width="100%" height="100%" fill="url(#deskfade)"/></mask></defs><rect width="100%" height="100%" fill="url(#deskhex)" opacity=".1" mask="url(#deskmask)"/></svg>
-    <div class="wrap">
-      <div class="rv">
-        <span class="tagline">Dashboards, BI and AI by Carbon AI Labs</span>
-        <h2 id="desk-title">Carbon <span>AI Desk</span></h2>
-        <p><b>Your whole business, on one screen.</b> One desk for every field: a dashboard, BI and AI automation built around how your business runs, on Microsoft 365. Studio Desk for photography studios is the first, and more desks are on the way.</p>
-      </div>
-      <div class="side rv" style="--i:1">
-        <ul>
-          <li>Business dashboards and BI reports</li>
-          <li>AI automation and Microsoft 365 setup</li>
-          <li>Studio Desk, the first desk, for photography studios</li>
-        </ul>
-        <a class="go" href="/carbon-ai-desk/">Visit Carbon AI Desk <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
   <section class="block products" id="products">
     <div class="wrap">
       <div class="head rv">
@@ -519,7 +502,7 @@ footer{background:#050506;border-top:1px solid var(--line)}
           <div class="tiers" aria-label="Packs"><span>Freelancer</span><span>Signature</span><span>Pro Card</span></div>
           <p class="packs-for"><b>Freelancer</b> for trainers coaching on the side · <b>Signature</b> for fitness influencers · <b>Pro Card</b> for prep and bodybuilding coaches</p>
           <p class="offer">Founding offer: 50% off for the first 6 months, for the first 10 coaches.</p>
-          <a class="more" href="mailto:customersupport@carbonailabs.in?subject=Coach%20AI%20packs">Ask for packs and pricing</a>
+          <a class="more" href="/coachai/demo/">Try the free demo <span class="url">carbonailabs.in/coachai/demo</span></a>
         </article>
         <article class="product rv">
           <div class="row">
@@ -581,6 +564,48 @@ footer{background:#050506;border-top:1px solid var(--line)}
         <p data-type>Every project starts with a free conversation about where your business loses time.</p>
         <a class="btn primary" href="mailto:customersupport@carbonailabs.in?subject=A%20problem%20in%20my%20business">Tell us about your problem</a>
       </div>
+    </div>
+  </section>
+
+  <section class="biz-pair" aria-label="Carbon AI Studio and Carbon AI Desk">
+    <div class="wrap pair">
+  <article class="studio-band" id="studio" aria-labelledby="studio-title">
+    <svg class="lat" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><pattern id="studiohex" width="51.96" height="90" patternUnits="userSpaceOnUse"><path d="M25.98 0 L51.96 15 L51.96 45 L25.98 60 L0 45 L0 15 Z M25.98 60 L25.98 90" fill="none" stroke="#F5C518" stroke-width="0.8"/></pattern><radialGradient id="studiofade" cx="85%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="studiomask"><rect width="100%" height="100%" fill="url(#studiofade)"/></mask></defs><rect width="100%" height="100%" fill="url(#studiohex)" opacity=".1" mask="url(#studiomask)"/></svg>
+    <div class="wrap">
+      <div class="rv">
+        <span class="tagline">From Carbon AI Labs</span>
+        <h2 id="studio-title">Carbon <span>AI Studio</span></h2>
+        <p><b>AI avatar videos for modern brands.</b> No models, no cameras, no studio. Lifelike AI presenters who speak for your business, made as one-off projects with no subscriptions.</p>
+      </div>
+      <div class="side rv" style="--i:1">
+        <ul>
+          <li>Avatar videos with an AI presenter</li>
+          <li>Brand avatars of you or a brand character</li>
+          <li>Script consulting for your business</li>
+        </ul>
+        <a class="go" href="/carbon-ai-studio/">Visit Carbon AI Studio <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="studio-band desk-band" id="desk" aria-labelledby="desk-title">
+    <svg class="lat" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><pattern id="deskhex" width="51.96" height="90" patternUnits="userSpaceOnUse"><path d="M25.98 0 L51.96 15 L51.96 45 L25.98 60 L0 45 L0 15 Z M25.98 60 L25.98 90" fill="none" stroke="#38BDF8" stroke-width="0.8"/></pattern><radialGradient id="deskfade" cx="85%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="deskmask"><rect width="100%" height="100%" fill="url(#deskfade)"/></mask></defs><rect width="100%" height="100%" fill="url(#deskhex)" opacity=".1" mask="url(#deskmask)"/></svg>
+    <div class="wrap">
+      <div class="rv">
+        <span class="tagline">Dashboards, BI and AI by Carbon AI Labs</span>
+        <h2 id="desk-title">Carbon <span>AI Desk</span></h2>
+        <p><b>Your whole business, on one screen.</b> One desk for every field: a dashboard, BI and AI automation built around how your business runs, on Microsoft 365. Studio Desk for photography studios is the first, and more desks are on the way.</p>
+      </div>
+      <div class="side rv" style="--i:1">
+        <ul>
+          <li>Business dashboards and BI reports</li>
+          <li>AI automation and Microsoft 365 setup</li>
+          <li>Studio Desk, the first desk, for photography studios</li>
+        </ul>
+        <a class="go" href="/carbon-ai-desk/">Visit Carbon AI Desk <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article>
     </div>
   </section>
 
